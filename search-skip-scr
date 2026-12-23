@@ -1,0 +1,519 @@
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mnew file mode 100644[m
+[1mindex 0000000..2dbb43a[m
+[1m--- /dev/null[m
+[1m+++ b/.gitignore[m
+[36m@@ -0,0 +1,6 @@[m
+[32m+[m[32m# File local/OS[m
+[32m+[m[32m.DS_Store[m
+[32m+[m[32mThumbs.db[m
+[32m+[m[32m.vscode/[m
+[32m+[m[32m.env[m
+[32m+[m[32m.env.*[m
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 2fb1a4a..b50e01a 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -1,10 +1,39 @@[m
+[31m-# portfolio[m
+[32m+[m[32m# Digital Portfolio[m
+ [m
+[31m-## About[m
+[31m-Portfolio pembelajaran web saya.[m
+[32m+[m[32mStarter project untuk Kursus Asas Git dan GitHub untuk Pembangun Web.[m
+ [m
+[31m-- HTML & CSS[m
+[31m-- Bootstrap CDN[m
+[31m-- JavaScript[m
+[32m+[m[32m## Cara penggunaan[m
+[32m+[m[32m1. Extract `starter-web.zip` dan masukkan semua file ke root repository.[m
+[32m+[m[32m2. Buka folder repository dalam VS Code.[m
+[32m+[m[32m3. Buka `index.html` dalam browser. Bootstrap 5.3.8 dimuat melalui CDN, jadi internet diperlukan untuk styling Bootstrap dan navbar responsive.[m
+[32m+[m[32m4. Edit teks/HTML pada halaman berkaitan. Ubah `--accent` dalam `style.css` untuk menukar warna tema.[m
+[32m+[m[32m5. Save, review diff, stage, commit dan push. Untuk deployment, gunakan GitHub Pages daripada branch `main` dan folder root. Tiada PHP, database atau hosting berbayar diperlukan.[m
+ [m
+[31m-[GitHub](https://github.com)[m
+[32m+[m[32m## File dan kandungan[m
+[32m+[m[32m| File | Kandungan |[m
+[32m+[m[32m| --- | --- |[m
+[32m+[m[32m| index.html | Nama paparan, pengenalan, bidang minat |[m
+[32m+[m[32m| about.html | About, education (pilihan), technical & soft skills |[m
+[32m+[m[32m| projects.html | Senarai projek contoh, deskripsi, teknologi dan pautan pilihan |[m
+[32m+[m[32m| contact.html | Pautan GitHub dan portfolio yang boleh dikongsi |[m
+[32m+[m[32m| style.css | Custom styling dan warna utama |[m
+[32m+[m[32m| script.js | Tahun pada footer |[m
+[32m+[m[32m| .gitignore | Abaikan file local yang tidak perlu di-track |[m
+[32m+[m
+[32m+[m[32mContoh projek adalah placeholder. Gantikan dengan kerja anda sendiri. Gunakan nama paparan dan maklumat profesional yang sesuai dikongsi secara umum. Jangan letakkan password, API key, nombor kad pengenalan, alamat rumah, telefon atau dokumen peribadi.[m
+[32m+[m
+[32m+[m[32m## Collaboration[m
+[32m+[m[32mGunakan starter yang sama di repository kumpulan sambil mengekalkan projek individu. Ubah kandungan menjadi **portfolio kumpulan**.[m
+[32m+[m
+[32m+[m[32m- Leader: index.html (pengenalan kumpulan) dan deployment — branch feature/home[m
+[32m+[m[32m- Ahli B: about.html (kemahiran kumpulan) — branch feature/about[m
+[32m+[m[32m- Ahli C: projects.html (senarai projek kumpulan) — branch feature/projects[m
+[32m+[m[32m- Ahli D: contact.html (pautan repository/portfolio kumpulan) — branch feature/contact[m
+[32m+[m
+[32m+[m[32mJika 3 ahli, leader boleh kendalikan contact.html juga. Setiap ahli edit file masing-masing; jangan menukar style.css atau navigasi bersama tanpa persetujuan. Buat PR ke main, review, merge, kemudian sync.[m
+[32m+[m
+[32m+[m[32m## Rujukan[m
+[32m+[m[32m- Bootstrap: https://getbootstrap.com/docs/5.3/[m
+[32m+[m[32m- GitHub Pages: https://docs.github.com/en/pages[m
+[32m+[m
+[32m+[m[32mTemplate latihan: Fareez Borhanudin — https://github.com/fare4z[m
+[1mdiff --git a/about.html b/about.html[m
+[1mnew file mode 100644[m
+[1mindex 0000000..f4f4f6d[m
+[1m--- /dev/null[m
+[1m+++ b/about.html[m
+[36m@@ -0,0 +1,82 @@[m
+[32m+[m[32m<!doctype html>[m
+[32m+[m[32m<html lang="ms">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m    <meta charset="utf-8">[m
+[32m+[m[32m    <meta name="viewport" content="width=device-width, initial-scale=1">[m
+[32m+[m[32m    <title>About &amp; Skills | Digital Portfolio</title>[m
+[32m+[m[32m    <!-- Bootstrap 5.3.8 CDN: internet diperlukan untuk CSS dan JS. -->[m
+[32m+[m[32m    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">[m
+[32m+[m[32m    <link rel="stylesheet" href="style.css">[m
+[32m+[m[32m</head>[m
+[32m+[m[32m<body>[m
+[32m+[m[32m    <a href="#main" class="skip-link">Skip to content</a>[m
+[32m+[m[32m    <!-- Navigasi sama bagi semua halaman. Kekalkan pautan relatif. -->[m
+[32m+[m[32m    <header class="site-header border-bottom">[m
+[32m+[m[32m        <nav class="navbar navbar-expand-md" aria-label="Main navigation">[m
+[32m+[m[32m          <div class="container page-container">[m
+[32m+[m[32m            <a class="navbar-brand fw-bold" href="index.html">Digital Portfolio<span class="brand-dot">.</span></a>[m
+[32m+[m[32m            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">[m
+[32m+[m[32m                <span class="navbar-toggler-icon"></span>[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m            <div class="collapse navbar-collapse" id="mainNav">[m
+[32m+[m[32m                <ul class="navbar-nav ms-auto gap-md-3">[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About &amp; Skills</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>[m
+[32m+[m[32m                </ul>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m          </div>[m
+[32m+[m[32m        </nav>[m
+[32m+[m[32m    </header>[m
+[32m+[m[32m    <main id="main" class="flex-grow-1">[m
+[32m+[m[32m        <section class="page-heading">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <h1 class="display-5 fw-bold">About &amp; Skills</h1>[m
+[32m+[m[32m                <p class="lead text-secondary mb-0">Latar belakang dan kemahiran pembangunan web.</p>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m        <section class="section-space">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <div class="row g-5">[m
+[32m+[m[32m                    <div class="col-lg-7">[m
+[32m+[m[32m                        <!-- EDIT 1: Perkenalkan diri secara profesional. -->[m
+[32m+[m[32m                        <h2 class="section-title">About Me</h2>[m
+[32m+[m[32m                        <p>Saya ialah pelajar dalam bidang teknologi maklumat yang ingin meningkatkan kemahiran dalam pembangunan laman web. Saya suka menghasilkan website yang mudah digunakan, responsive dan mempunyai struktur kod yang kemas.</p>[m
+[32m+[m[32m                        <p>Matlamat saya adalah untuk membina aplikasi yang menyelesaikan masalah sebenar dan terus belajar melalui projek praktikal.</p>[m
+[32m+[m
+[32m+[m[32m                        <!-- EDIT 2: Ubah program dan pencapaian akademik yang boleh dikongsi. -->[m
+[32m+[m[32m                        <h2 class="section-title mt-5">Education</h2>[m
+[32m+[m[32m                        <div class="detail-block">[m
+[32m+[m[32m                            <h3>Diploma / Program Pengajian</h3>[m
+[32m+[m[32m                            <p class="text-secondary mb-2">Institusi Pengajian (pilihan)</p>[m
+[32m+[m[32m                            <p class="mb-0">Fokus: Web Development, Programming dan Database.</p>[m
+[32m+[m[32m                        </div>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                    <div class="col-lg-5">[m
+[32m+[m[32m                        <!-- EDIT 3: Senaraikan skill yang benar-benar dikuasai atau sedang dipelajari. -->[m
+[32m+[m[32m                        <h2 class="section-title">Technical Skills</h2>[m
+[32m+[m[32m                        <ul class="list-group list-group-flush skills-list">[m
+[32m+[m[32m                            <li class="list-group-item"><strong>HTML &amp; CSS</strong><span>Responsive layout</span></li>[m
+[32m+[m[32m                            <li class="list-group-item"><strong>Bootstrap</strong><span>Grid &amp; components</span></li>[m
+[32m+[m[32m                            <li class="list-group-item"><strong>JavaScript</strong><span>DOM &amp; events</span></li>[m
+[32m+[m[32m                            <li class="list-group-item"><strong>Git &amp; GitHub</strong><span>Version control</span></li>[m
+[32m+[m[32m                            <li class="list-group-item"><strong>SQL</strong><span>Basic database</span></li>[m
+[32m+[m[32m                        </ul>[m
+[32m+[m[32m                        <h2 class="section-title mt-4">Soft Skills</h2>[m
+[32m+[m[32m                        <p>Teamwork, problem solving, komunikasi dan pengurusan projek.</p>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m    </main>[m
+[32m+[m[32m    <footer class="site-footer border-top mt-auto py-4">[m
+[32m+[m[32m        <div class="container page-container d-flex flex-wrap justify-content-between align-items-center gap-2">[m
+[32m+[m[32m            <span>Digital Portfolio &copy; <span id="year">2026</span></span>[m
+[32m+[m[32m            <a href="index.html">Back to Home</a>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m    </footer>[m
+[32m+[m[32m    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>[m
+[32m+[m[32m    <script src="script.js"></script>[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m
+[1mdiff --git a/contact.html b/contact.html[m
+[1mnew file mode 100644[m
+[1mindex 0000000..fc6f515[m
+[1m--- /dev/null[m
+[1m+++ b/contact.html[m
+[36m@@ -0,0 +1,76 @@[m
+[32m+[m[32m<!doctype html>[m
+[32m+[m[32m<html lang="ms">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m    <meta charset="utf-8">[m
+[32m+[m[32m    <meta name="viewport" content="width=device-width, initial-scale=1">[m
+[32m+[m[32m    <title>Contact | Digital Portfolio</title>[m
+[32m+[m[32m    <!-- Bootstrap 5.3.8 CDN: internet diperlukan untuk CSS dan JS. -->[m
+[32m+[m[32m    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">[m
+[32m+[m[32m    <link rel="stylesheet" href="style.css">[m
+[32m+[m[32m</head>[m
+[32m+[m[32m<body>[m
+[32m+[m[32m    <a href="#main" class="skip-link">Skip to content</a>[m
+[32m+[m[32m    <!-- Navigasi sama bagi semua halaman. Kekalkan pautan relatif. -->[m
+[32m+[m[32m    <header class="site-header border-bottom">[m
+[32m+[m[32m        <nav class="navbar navbar-expand-md" aria-label="Main navigation">[m
+[32m+[m[32m          <div class="container page-container">[m
+[32m+[m[32m            <a class="navbar-brand fw-bold" href="index.html">Digital Portfolio<span class="brand-dot">.</span></a>[m
+[32m+[m[32m            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">[m
+[32m+[m[32m                <span class="navbar-toggler-icon"></span>[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m            <div class="collapse navbar-collapse" id="mainNav">[m
+[32m+[m[32m                <ul class="navbar-nav ms-auto gap-md-3">[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Skills</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>[m
+[32m+[m[32m                </ul>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m          </div>[m
+[32m+[m[32m        </nav>[m
+[32m+[m[32m    </header>[m
+[32m+[m[32m    <main id="main" class="flex-grow-1">[m
+[32m+[m[32m        <section class="page-heading">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <h1 class="display-5 fw-bold">Contact</h1>[m
+[32m+[m[32m                <p class="lead text-secondary mb-0">Pautan portfolio dan profil profesional yang sesuai untuk dikongsi.</p>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m        <section class="section-space">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <div class="row g-4">[m
+[32m+[m[32m                    <div class="col-lg-7">[m
+[32m+[m[32m                        <!-- EDIT: Tukar username contoh dalam URL kepada username public anda jika sesuai.[m
+[32m+[m[32m                             Jika tiada, padam pautan atau biarkan pautan umum GitHub untuk latihan.[m
+[32m+[m[32m                             Tidak perlu memasukkan nombor telefon atau alamat peribadi. -->[m
+[32m+[m[32m                        <div class="detail-block mb-4">[m
+[32m+[m[32m                            <h2 class="h4 fw-bold">GitHub</h2>[m
+[32m+[m[32m                            <p class="text-secondary">Pautan ke source code dan repository projek.</p>[m
+[32m+[m[32m                            <a class="btn btn-primary" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub Profile (Edit URL)</a>[m
+[32m+[m[32m                        </div>[m
+[32m+[m[32m                        <div class="detail-block">[m
+[32m+[m[32m                            <h2 class="h4 fw-bold">Portfolio</h2>[m
+[32m+[m[32m                            <p class="text-secondary">Kongsi URL GitHub Pages portfolio anda selepas deployment.</p>[m
+[32m+[m[32m                            <a class="btn btn-outline-secondary" href="projects.html">View Projects</a>[m
+[32m+[m[32m                        </div>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                    <div class="col-lg-5">[m
+[32m+[m[32m                        <aside class="contact-note">[m
+[32m+[m[32m                            <h2 class="h5 fw-bold">Public Profile</h2>[m
+[32m+[m[32m                            <p class="mb-0">Gunakan maklumat yang sesuai untuk paparan umum. Elakkan nombor kad pengenalan, alamat rumah, nombor telefon, password dan dokumen peribadi.</p>[m
+[32m+[m[32m                        </aside>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m    </main>[m
+[32m+[m[32m    <footer class="site-footer border-top mt-auto py-4">[m
+[32m+[m[32m        <div class="container page-container d-flex flex-wrap justify-content-between align-items-center gap-2">[m
+[32m+[m[32m            <span>Digital Portfolio &copy; <span id="year">2026</span></span>[m
+[32m+[m[32m            <a href="index.html">Back to Home</a>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m    </footer>[m
+[32m+[m[32m    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>[m
+[32m+[m[32m    <script src="script.js"></script>[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m
+[1mdiff --git a/index.html b/index.html[m
+[1mnew file mode 100644[m
+[1mindex 0000000..8f0558a[m
+[1m--- /dev/null[m
+[1m+++ b/index.html[m
+[36m@@ -0,0 +1,96 @@[m
+[32m+[m[32m<!doctype html>[m
+[32m+[m[32m<html lang="ms">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m    <meta charset="utf-8">[m
+[32m+[m[32m    <meta name="viewport" content="width=device-width, initial-scale=1">[m
+[32m+[m[32m    <title>Home | Digital Portfolio</title>[m
+[32m+[m[32m    <!-- Bootstrap 5.3.8 CDN: internet diperlukan untuk CSS dan JS. -->[m
+[32m+[m[32m    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">[m
+[32m+[m[32m    <link rel="stylesheet" href="style.css">[m
+[32m+[m[32m</head>[m
+[32m+[m[32m<body>[m
+[32m+[m[32m    <a href="#main" class="skip-link">Skip to content</a>[m
+[32m+[m[32m    <!-- Navigasi sama bagi semua halaman. Kekalkan pautan relatif. -->[m
+[32m+[m[32m    <header class="site-header border-bottom">[m
+[32m+[m[32m        <nav class="navbar navbar-expand-md" aria-label="Main navigation">[m
+[32m+[m[32m          <div class="container page-container">[m
+[32m+[m[32m            <a class="navbar-brand fw-bold" href="index.html">Digital Portfolio<span class="brand-dot">.</span></a>[m
+[32m+[m[32m            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">[m
+[32m+[m[32m                <span class="navbar-toggler-icon"></span>[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m            <div class="collapse navbar-collapse" id="mainNav">[m
+[32m+[m[32m                <ul class="navbar-nav ms-auto gap-md-3">[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Skills</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>[m
+[32m+[m[32m                </ul>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m          </div>[m
+[32m+[m[32m        </nav>[m
+[32m+[m[32m    </header>[m
+[32m+[m[32m    <main id="main" class="flex-grow-1">[m
+[32m+[m[32m        <section class="hero">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <div class="row align-items-center g-5">[m
+[32m+[m[32m                    <div class="col-lg-8">[m
+[32m+[m[32m                        <!-- EDIT 1: Nama paparan, bidang, dan pengenalan ringkas. -->[m
+[32m+[m[32m                        <p class="eyebrow">Hello, I'm</p>[m
+[32m+[m[32m                        <h1>Nama Anda</h1>[m
+[32m+[m[32m                        <p class="hero-role">Web Development Student</p>[m
+[32m+[m[32m                        <p class="hero-description">Saya berminat dalam pembangunan web, reka bentuk antara muka dan pembangunan aplikasi. Portfolio ini menghimpunkan projek dan kemahiran yang sedang saya bina.</p>[m
+[32m+[m[32m                        <div class="d-flex flex-wrap gap-2 mt-4">[m
+[32m+[m[32m                            <a href="projects.html" class="btn btn-primary btn-lg">View My Projects</a>[m
+[32m+[m[32m                            <a href="about.html" class="btn btn-outline-secondary btn-lg">About Me</a>[m
+[32m+[m[32m                        </div>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                    <div class="col-lg-4">[m
+[32m+[m[32m                        <!-- EDIT 2: Tukar NA kepada initial nama paparan. -->[m
+[32m+[m[32m                        <div class="profile-initials" aria-label="Profile initials">[m
+[32m+[m[32m                            <span>NA<span class="brand-dot">.</span></span>[m
+[32m+[m[32m                            <small>DIGITAL PORTFOLIO</small>[m
+[32m+[m[32m                        </div>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m        <section class="section-space border-top">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-4">[m
+[32m+[m[32m                    <h2 class="section-title mb-0">What I'm Learning</h2>[m
+[32m+[m[32m                    <a href="about.html">More about my skills</a>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m                <!-- EDIT 3: Tukar bidang pembelajaran kepada kemahiran anda. -->[m
+[32m+[m[32m                <div class="row g-4">[m
+[32m+[m[32m                    <div class="col-md-4">[m
+[32m+[m[32m                        <article class="feature-block">[m
+[32m+[m[32m                            <h3>Front-end</h3>[m
+[32m+[m[32m                            <p class="mb-0 text-secondary">HTML, CSS, Bootstrap dan responsive web design.</p>[m
+[32m+[m[32m                        </article>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                    <div class="col-md-4">[m
+[32m+[m[32m                        <article class="feature-block">[m
+[32m+[m[32m                            <h3>Programming</h3>[m
+[32m+[m[32m                            <p class="mb-0 text-secondary">JavaScript, logik pengaturcaraan dan interaksi pengguna.</p>[m
+[32m+[m[32m                        </article>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                    <div class="col-md-4">[m
+[32m+[m[32m                        <article class="feature-block">[m
+[32m+[m[32m                            <h3>Version Control</h3>[m
+[32m+[m[32m                            <p class="mb-0 text-secondary">Git, GitHub, feature branch dan collaboration.</p>[m
+[32m+[m[32m                        </article>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m    </main>[m
+[32m+[m[32m    <footer class="site-footer border-top mt-auto py-4">[m
+[32m+[m[32m        <div class="container page-container d-flex flex-wrap justify-content-between align-items-center gap-2">[m
+[32m+[m[32m            <span>Digital Portfolio &copy; <span id="year">2026</span></span>[m
+[32m+[m[32m            <a href="index.html">Back to Home</a>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m    </footer>[m
+[32m+[m[32m    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>[m
+[32m+[m[32m    <script src="script.js"></script>[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m
+[1mdiff --git a/projects.html b/projects.html[m
+[1mnew file mode 100644[m
+[1mindex 0000000..ec74f81[m
+[1m--- /dev/null[m
+[1m+++ b/projects.html[m
+[36m@@ -0,0 +1,94 @@[m
+[32m+[m[32m<!doctype html>[m
+[32m+[m[32m<html lang="ms">[m
+[32m+[m[32m<head>[m
+[32m+[m[32m    <meta charset="utf-8">[m
+[32m+[m[32m    <meta name="viewport" content="width=device-width, initial-scale=1">[m
+[32m+[m[32m    <title>Projects | Digital Portfolio</title>[m
+[32m+[m[32m    <!-- Bootstrap 5.3.8 CDN: internet diperlukan untuk CSS dan JS. -->[m
+[32m+[m[32m    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">[m
+[32m+[m[32m    <link rel="stylesheet" href="style.css">[m
+[32m+[m[32m</head>[m
+[32m+[m[32m<body>[m
+[32m+[m[32m    <a href="#main" class="skip-link">Skip to content</a>[m
+[32m+[m[32m    <!-- Navigasi sama bagi semua halaman. Kekalkan pautan relatif. -->[m
+[32m+[m[32m    <header class="site-header border-bottom">[m
+[32m+[m[32m        <nav class="navbar navbar-expand-md" aria-label="Main navigation">[m
+[32m+[m[32m          <div class="container page-container">[m
+[32m+[m[32m            <a class="navbar-brand fw-bold" href="index.html">Digital Portfolio<span class="brand-dot">.</span></a>[m
+[32m+[m[32m            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">[m
+[32m+[m[32m                <span class="navbar-toggler-icon"></span>[m
+[32m+[m[32m            </button>[m
+[32m+[m[32m            <div class="collapse navbar-collapse" id="mainNav">[m
+[32m+[m[32m                <ul class="navbar-nav ms-auto gap-md-3">[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="about.html">About &amp; Skills</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link active" aria-current="page" href="projects.html">Projects</a></li>[m
+[32m+[m[32m            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>[m
+[32m+[m[32m                </ul>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m          </div>[m
+[32m+[m[32m        </nav>[m
+[32m+[m[32m    </header>[m
+[32m+[m[32m    <main id="main" class="flex-grow-1">[m
+[32m+[m[32m        <section class="page-heading">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <h1 class="display-5 fw-bold">My Projects</h1>[m
+[32m+[m[32m                <p class="lead text-secondary mb-0">Contoh projek pembelajaran. Gantikan dengan projek sebenar anda.</p>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m        <section class="section-space">[m
+[32m+[m[32m            <div class="container page-container">[m
+[32m+[m[32m                <!-- EDIT: Ubah tajuk, deskripsi, teknologi dan sumbangan projek.[m
+[32m+[m[32m                     Untuk menambah projek, salin satu blok <article> bersama col.[m
+[32m+[m[32m                     Letakkan pautan GitHub/demo hanya jika anda mempunyai URL public yang sesuai. -->[m
+[32m+[m[32m                <div class="row g-4">[m
+[32m+[m[32m                    <div class="col-md-6 col-xl-4">[m
+[32m+[m[32m                        <article class="card project-card h-100">[m
+[32m+[m[32m                            <div class="card-body p-4 d-flex flex-column">[m
+[32m+[m[32m                                <div class="project-type">WEB DEVELOPMENT</div>[m
+[32m+[m[32m                                <h2 class="h4 fw-bold mt-3">Digital Portfolio</h2>[m
+[32m+[m[32m                                <p class="text-secondary">Laman portfolio responsive yang memperkenalkan diri, kemahiran dan hasil kerja.</p>[m
+[32m+[m[32m                                <p class="tech-line">HTML · CSS · Bootstrap</p>[m
+[32m+[m[32m                                <a class="mt-auto project-link" href="index.html">View example</a>[m
+[32m+[m[32m                            </div>[m
+[32m+[m[32m                        </article>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                    <div class="col-md-6 col-xl-4">[m
+[32m+[m[32m                        <article class="card project-card h-100">[m
+[32m+[m[32m                            <div class="card-body p-4">[m
+[32m+[m[32m                                <div class="project-type">APPLICATION</div>[m
+[32m+[m[32m                                <h2 class="h4 fw-bold mt-3">Task List App</h2>[m
+[32m+[m[32m                                <p class="text-secondary">Contoh projek aplikasi senarai tugasan dengan fungsi tambah dan tanda selesai.</p>[m
+[32m+[m[32m                                <p class="tech-line mb-2">HTML · JavaScript</p>[m
+[32m+[m[32m                                <p class="mb-0 small text-secondary">Sumbangan: reka bentuk dan fungsi interaktif.</p>[m
+[32m+[m[32m                                <!-- Tambah link jika projek anda sudah tersedia:[m
+[32m+[m[32m                                <a href="https://github.com/USERNAME/REPOSITORY">Source Code</a>[m
+[32m+[m[32m                                -->[m
+[32m+[m[32m                            </div>[m
+[32m+[m[32m                        </article>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                    <div class="col-md-6 col-xl-4">[m
+[32m+[m[32m                        <article class="card project-card h-100">[m
+[32m+[m[32m                            <div class="card-body p-4">[m
+[32m+[m[32m                                <div class="project-type">GROUP PROJECT</div>[m
+[32m+[m[32m                                <h2 class="h4 fw-bold mt-3">Web Information System</h2>[m
+[32m+[m[32m                                <p class="text-secondary">Contoh projek laman maklumat menggunakan komponen UI dan kerja berkumpulan.</p>[m
+[32m+[m[32m                                <p class="tech-line mb-2">Bootstrap · GitHub</p>[m
+[32m+[m[32m                                <p class="mb-0 small text-secondary">Sumbangan: halaman maklumat dan code review.</p>[m
+[32m+[m[32m                            </div>[m
+[32m+[m[32m                        </article>[m
+[32m+[m[32m                    </div>[m
+[32m+[m[32m                </div>[m
+[32m+[m[32m            </div>[m
+[32m+[m[32m        </section>[m
+[32m+[m[32m    </main>[m
+[32m+[m[32m    <footer class="site-footer border-top mt-auto py-4">[m
+[32m+[m[32m        <div class="container page-container d-flex flex-wrap justify-content-between align-items-center gap-2">[m
+[32m+[m[32m            <span>Digital Portfolio &copy; <span id="year">2026</span></span>[m
+[32m+[m[32m            <a href="index.html">Back to Home</a>[m
+[32m+[m[32m        </div>[m
+[32m+[m[32m    </footer>[m
+[32m+[m[32m    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>[m
+[32m+[m[32m    <script src="script.js"></script>[m
+[32m+[m[32m</body>[m
+[32m+[m[32m</html>[m
+[1mdiff --git a/script.js b/script.js[m
+[1mnew file mode 100644[m
+[1mindex 0000000..9ce1bec[m
+[1m--- /dev/null[m
+[1m+++ b/script.js[m
+[36m@@ -0,0 +1,3 @@[m
+[32m+[m[32m// Tahun pada footer. Bootstrap bundle mengendalikan menu responsive.[m
+[32m+[m[32mconst year = document.getElementById("year");[m
+[32m+[m[32mif (year) year.textContent = new Date().getFullYear();[m
+[1mdiff --git a/style.css b/style.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..8e90157[m
+[1m--- /dev/null[m
+[1m+++ b/style.css[m
+[36m@@ -0,0 +1,69 @@[m
+[32m+[m[32m/* Custom CSS: tukar --accent untuk menukar warna utama portfolio.[m
+[32m+[m[32m   Bootstrap menyediakan grid, utilities, navbar, button dan card. */[m
+[32m+[m[32m:root {[m
+[32m+[m[32m    --accent: #155e63;[m
+[32m+[m[32m    --accent-dark: #10474a;[m
+[32m+[m[32m    --ink: #172b38;[m
+[32m+[m[32m    --muted: #526471;[m
+[32m+[m[32m    --line: #dbe3e8;[m
+[32m+[m[32m    --surface: #f2f6f7;[m
+[32m+[m[32m}[m
+[32m+[m[32mbody {[m
+[32m+[m[32m    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;[m
+[32m+[m[32m    color: var(--ink);[m
+[32m+[m[32m    background: #fff;[m
+[32m+[m[32m    min-height: 100vh;[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    flex-direction: column;[m
+[32m+[m[32m    font-size: 1rem;[m
+[32m+[m[32m    line-height: 1.65;[m
+[32m+[m[32m}[m
+[32m+[m[32m.page-container { max-width: 1080px; }[m
+[32m+[m[32m.site-header { background: white; }[m
+[32m+[m[32m.navbar { padding: 1rem 0; }[m
+[32m+[m[32m.navbar-brand { font-size: 1.1rem; color: var(--ink); }[m
+[32m+[m[32m.brand-dot { color: #5cbbc0; }[m
+[32m+[m[32m.navbar .nav-link { color: var(--muted); font-weight: 500; }[m
+[32m+[m[32m.navbar .nav-link.active { color: var(--accent); font-weight: 700; }[m
+[32m+[m[32ma { color: var(--accent); }[m
+[32m+[m[32ma:hover { color: var(--accent-dark); }[m
+[32m+[m[32m.btn-primary {[m
+[32m+[m[32m    --bs-btn-bg: var(--accent);[m
+[32m+[m[32m    --bs-btn-border-color: var(--accent);[m
+[32m+[m[32m    --bs-btn-hover-bg: var(--accent-dark);[m
+[32m+[m[32m    --bs-btn-hover-border-color: var(--accent-dark);[m
+[32m+[m[32m    --bs-btn-active-bg: var(--accent-dark);[m
+[32m+[m[32m    --bs-btn-active-border-color: var(--accent-dark);[m
+[32m+[m[32m}[m
+[32m+[m[32m.btn { border-radius: .35rem; font-weight: 600; }[m
+[32m+[m[32m.hero { padding: 5rem 0; }[m
+[32m+[m[32m.eyebrow { color: var(--accent); font-size: 1.05rem; font-weight: 700; margin: 0 0 .6rem; }[m
+[32m+[m[32m.hero h1 { font-size: clamp(2.5rem, 7vw, 5.3rem); font-weight: 750; line-height: 1.05; letter-spacing: -.045em; margin: 0; }[m
+[32m+[m[32m.hero-role { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 600; margin-top: 1rem; }[m
+[32m+[m[32m.hero-description { max-width: 61ch; color: var(--muted); font-size: 1.1rem; }[m
+[32m+[m[32m.profile-initials { aspect-ratio: 1 / 1; min-height: 200px; max-width: 320px; margin-inline: auto; background: var(--ink); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: .4rem; }[m
+[32m+[m[32m.profile-initials > span { font-size: clamp(4rem, 10vw, 7rem); font-weight: 750; line-height: 1; letter-spacing: -.06em; }[m
+[32m+[m[32m.profile-initials small { color: #c1d5da; margin-top: 1.15rem; font-size: .8rem; letter-spacing: .13em; }[m
+[32m+[m[32m.section-space { padding: 3rem 0; }[m
+[32m+[m[32m.section-title { font-size: 1.55rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: 1rem; }[m
+[32m+[m[32m.feature-block { height: 100%; border-top: 2px solid var(--accent); padding-top: 1rem; }[m
+[32m+[m[32m.feature-block h3, .detail-block h3 { font-size: 1.13rem; font-weight: 700; }[m
+[32m+[m[32m.page-heading { background: var(--surface); border-bottom: 1px solid var(--line); padding: 3rem 0; }[m
+[32m+[m[32m.page-heading h1 { letter-spacing: -.035em; }[m
+[32m+[m[32m.detail-block { border: 1px solid var(--line); padding: 1.5rem; border-radius: .4rem; }[m
+[32m+[m[32m.skills-list .list-group-item { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding: .9rem 0; color: var(--ink); border-color: var(--line); }[m
+[32m+[m[32m.skills-list .list-group-item span { color: var(--muted); font-size: .9rem; }[m
+[32m+[m[32m.project-card { border: 1px solid var(--line); border-radius: .4rem; border-top: 3px solid var(--accent); }[m
+[32m+[m[32m.project-type { font-size: .75rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); }[m
+[32m+[m[32m.tech-line { font-weight: 600; color: var(--ink); font-size: .9rem; }[m
+[32m+[m[32m.project-link { font-weight: 650; }[m
+[32m+[m[32m.contact-note { background: var(--surface); border-left: 3px solid var(--accent); padding: 1.5rem; }[m
+[32m+[m[32m.site-footer { color: var(--muted); font-size: .9rem; background: var(--surface); }[m
+[32m+[m[32m.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; background: white; padding: .5rem; }[m
+[32m+[m[32m.skip-link:focus { top: 1rem; }[m
+[32m+[m[32m@media (max-width: 767px) {[m
+[32m+[m[32m    .hero { padding: 3rem 0; }[m
+[32m+[m[32m    .profile-initials { max-width: 230px; }[m
+[32m+[m[32m    .section-space, .page-heading { padding: 2rem 0; }[m
+[32m+[m[32m    .navbar-nav { padding-top: .6rem; }[m
+[32m+[m[32m}[m

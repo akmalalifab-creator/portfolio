@@ -1,0 +1,14 @@
+<<<<<<< HEAD
+# File local/OS
+.DS_Store
+Thumbs.db
+.vscode/
+.env
+.env.*
+=======
+.env
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
+>>>>>>> b349e0884a1004f0f1de7ea735ece49ba68bda26
