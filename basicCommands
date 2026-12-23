@@ -1,6 +1,0 @@
-git status
-git diff
-git add index.html
-git diff --staged
-git commit -m "Add homepage"
-git log --oneline
